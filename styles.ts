@@ -48,11 +48,23 @@ export const isApart = (
 /**
  * Civilization IV's threshold, after `born` great people: 100, 200 … up to 1000, then 200 more each. The numbers are
  *  the options'.
+ *
+ * In the original it goes on rising: with `every`, each of the first `every` less one adds `step`, each of the next
+ *  `every` adds twice that, the next three times and so on, and `until` and `after` say nothing. Its own numbers are 100
+ *  more every 10.
  */
 export const civ4ThresholdAfter = (
   born: number,
-  { first = 100, step = 100, until = 1000, after = 200 } = {}
+  { first = 100, step = 100, until = 1000, after = 200, every = Infinity } = {}
 ): number => {
+  if (Number.isFinite(every)) {
+    // What's added by the 1st, 2nd … born.
+    return Array.from({ length: born }, (_, index): number => index + 1).reduce(
+      (total, count): number => total + step * (Math.floor(count / every) + 1),
+      first
+    );
+  }
+
   const rising = Math.floor((until - first) / step) + 1;
 
   return born < rising
@@ -153,9 +165,10 @@ export const civ4Kind = (
 /** Civilization IV's style: `civ4Threshold`, `civ4Pool` and `civ4Kind`. */
 export const civ4Style = (
   game: StyleGame,
-  options: StyleOptions = {}
+  options: StyleOptions = {},
+  numbers: Parameters<typeof civ4ThresholdAfter>[1] = {}
 ): (GreatPersonThreshold | GreatPersonPool | GreatPersonKind)[] => [
-  ...civ4Threshold(game, options),
+  ...civ4Threshold(game, options, numbers),
   ...civ4Pool(options),
   ...civ4Kind(game, options),
 ];

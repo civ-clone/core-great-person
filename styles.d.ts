@@ -25,6 +25,10 @@ export declare const isApart: (
 /**
  * Civilization IV's threshold, after `born` great people: 100, 200 … up to 1000, then 200 more each. The numbers are
  *  the options'.
+ *
+ * In the original it goes on rising: with `every`, each of the first `every` less one adds `step`, each of the next
+ *  `every` adds twice that, the next three times and so on, and `until` and `after` say nothing. Its own numbers are 100
+ *  more every 10.
  */
 export declare const civ4ThresholdAfter: (
   born: number,
@@ -33,11 +37,13 @@ export declare const civ4ThresholdAfter: (
     step,
     until,
     after,
+    every,
   }?: {
     first?: number | undefined;
     step?: number | undefined;
     until?: number | undefined;
     after?: number | undefined;
+    every?: number | undefined;
   }
 ) => number;
 /**
@@ -70,7 +76,8 @@ export declare const civ4Kind: (
 /** Civilization IV's style: `civ4Threshold`, `civ4Pool` and `civ4Kind`. */
 export declare const civ4Style: (
   game: StyleGame,
-  options?: StyleOptions
+  options?: StyleOptions,
+  numbers?: Parameters<typeof civ4ThresholdAfter>[1]
 ) => (GreatPersonThreshold | GreatPersonPool | GreatPersonKind)[];
 /** Options for Civilization V's style. */
 export interface Civ5Options extends StyleOptions {
