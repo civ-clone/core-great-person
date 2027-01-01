@@ -1,3 +1,4 @@
+import { GreatProphet, GreatSpy } from '../FurtherKinds';
 import {
   GreatArtist,
   GreatEngineer,
@@ -10,7 +11,10 @@ import {
   GreatEngineerPoints,
   GreatGeneralPoints,
   GreatMerchantPoints,
+  GreatPersonPoints,
+  GreatProphetPoints,
   GreatScientistPoints,
+  GreatSpyPoints,
 } from '../Yields';
 import {
   civ4Kind,
@@ -25,8 +29,10 @@ import {
   addJoined,
   bankedIn,
   checkForGreatPerson,
+  furtherKinds,
   historyOf,
   joinedTo,
+  kinds,
   progressesOf,
   recordedIn,
   thresholdOf,
@@ -186,6 +192,36 @@ describe("Civilization IV's style", (): void => {
       game.extension(greatPersonProgress).getByCity(city)!.points()
     ).to.eql({});
     expect(thresholdOf(player, GreatScientist, game)).to.equal(200);
+  });
+
+  it('should have a Prophet and a Spy in a game that asks for them, with their points, and not in others', async (): Promise<void> => {
+    const earning: [typeof GreatPersonPoints, number][] = [
+        [GreatProphetPoints, 3],
+        [GreatSpyPoints, 1],
+      ],
+      { game, city, turn } = await setUp(undefined, earning, {
+        kinds: [...kinds, ...furtherKinds],
+      }),
+      without = await setUp();
+
+    turn();
+
+    expect(
+      progressesOf(city, game).flatMap(({ tallies }) => tallies)
+    ).to.have.deep.members([
+      [GreatProphet, 3],
+      [GreatSpy, 1],
+    ]);
+    expect(
+      [GreatProphet, GreatSpy, GreatProphetPoints, GreatSpyPoints].every(
+        (each) => game.classes.has(each.name)
+      )
+    ).to.equal(true);
+    expect(
+      [GreatProphet, GreatSpy, GreatProphetPoints, GreatSpyPoints].some(
+        (each) => without.game.classes.has(each.name)
+      )
+    ).to.equal(false);
   });
 
   it('should keep points over the threshold, shared between the kinds as before', async (): Promise<void> => {

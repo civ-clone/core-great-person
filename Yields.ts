@@ -1,3 +1,4 @@
+import { GreatProphet, GreatSpy } from './FurtherKinds';
 import {
   GreatArtist,
   GreatEngineer,
@@ -35,8 +36,16 @@ export class GreatMerchantPoints extends GreatPersonPoints {
   static readonly greatPerson: typeof GreatPerson = GreatMerchant;
 }
 
+export class GreatProphetPoints extends GreatPersonPoints {
+  static readonly greatPerson: typeof GreatPerson = GreatProphet;
+}
+
 export class GreatScientistPoints extends GreatPersonPoints {
   static readonly greatPerson: typeof GreatPerson = GreatScientist;
+}
+
+export class GreatSpyPoints extends GreatPersonPoints {
+  static readonly greatPerson: typeof GreatPerson = GreatSpy;
 }
 
 /** The kind `PointsType` counts towards, or `null`. */

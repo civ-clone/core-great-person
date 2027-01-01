@@ -3,6 +3,7 @@ export * from './GreatPerson';
 export * from './GreatPersonKinds';
 export * from './GreatPersonProgress';
 export * from './JoinedGreatPeople';
+export * from './FurtherKinds';
 export * from './Kinds';
 export * from './OutputHistory';
 export * from './Rules';

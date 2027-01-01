@@ -20,10 +20,14 @@ export type GreatPersonProgressOf = {
   /** `Infinity` where no `GreatPersonThreshold` rule answers. */
   threshold: number;
 };
-/** The kinds of great person this package has, in the order of their names. */
+/** The kinds of great person a game has unless it says otherwise, in the order of their names: not `furtherKinds`. */
 export declare const kinds: (typeof GreatPerson)[];
 /** The points of each of `kinds`, in the same order. */
 export declare const points: (typeof GreatPersonPoints)[];
+/** The kinds that only a game that has a use for them has: it gives them among its `kinds`. */
+export declare const furtherKinds: (typeof GreatPerson)[];
+/** The points of each of `furtherKinds`, in the same order. */
+export declare const furtherPoints: (typeof GreatPersonPoints)[];
 /** The progress `player`'s points of `Kind` fill: the first `GreatPersonPool` answer, or the kind's own. */
 export declare const poolOf: (
   player: Player,
@@ -132,7 +136,7 @@ export declare const joinedTo: (
 export interface GreatPeopleOptions {
   /** The rules' ids start `<prefix>:`. `core-great-person` without. */
   prefix?: string;
-  /** The kinds the game has: this package's five without. */
+  /** The kinds the game has: `kinds` without. `furtherKinds` are to be had too. */
   kinds?: (typeof GreatPerson)[];
   /** What each city's history records (its trade, for the Merchant): nothing without. */
   history?: HistoryOptions;

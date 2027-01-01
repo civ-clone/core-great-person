@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.registerGreatPeople = exports.joinedTo = exports.addJoined = exports.historyOf = exports.recordOutput = exports.recordedIn = exports.bankGreatPersonPoints = exports.bankedIn = exports.checkForGreatPerson = exports.pointsIn = exports.kindFrom = exports.progressesOf = exports.thresholdOf = exports.poolOf = exports.points = exports.kinds = void 0;
+exports.registerGreatPeople = exports.joinedTo = exports.addJoined = exports.historyOf = exports.recordOutput = exports.recordedIn = exports.bankGreatPersonPoints = exports.bankedIn = exports.checkForGreatPerson = exports.pointsIn = exports.kindFrom = exports.progressesOf = exports.thresholdOf = exports.poolOf = exports.furtherPoints = exports.furtherKinds = exports.points = exports.kinds = void 0;
+const FurtherKinds_1 = require("./FurtherKinds");
 const Kinds_1 = require("./Kinds");
 const Yields_1 = require("./Yields");
 const GreatPersonKind_1 = require("./Rules/GreatPersonKind");
@@ -21,7 +22,7 @@ const ProcessYield_1 = require("@civ-clone/core-city/Rules/ProcessYield");
 const GreatPersonKinds_1 = require("./GreatPersonKinds");
 const isBarbarian_1 = require("@civ-clone/base-civilization-barbarian/isBarbarian");
 const DataObject_1 = require("@civ-clone/core-data-object/DataObject");
-/** The kinds of great person this package has, in the order of their names. */
+/** The kinds of great person a game has unless it says otherwise, in the order of their names: not `furtherKinds`. */
 exports.kinds = [
     Kinds_1.GreatArtist,
     Kinds_1.GreatEngineer,
@@ -36,6 +37,13 @@ exports.points = [
     Yields_1.GreatGeneralPoints,
     Yields_1.GreatMerchantPoints,
     Yields_1.GreatScientistPoints,
+];
+/** The kinds that only a game that has a use for them has: it gives them among its `kinds`. */
+exports.furtherKinds = [FurtherKinds_1.GreatProphet, FurtherKinds_1.GreatSpy];
+/** The points of each of `furtherKinds`, in the same order. */
+exports.furtherPoints = [
+    Yields_1.GreatProphetPoints,
+    Yields_1.GreatSpyPoints,
 ];
 /** The progress `player`'s points of `Kind` fill: the first `GreatPersonPool` answer, or the kind's own. */
 const poolOf = (player, Kind, game) => {
@@ -216,7 +224,7 @@ exports.joinedTo = joinedTo;
 const registerGreatPeople = (game, { prefix = 'core-great-person', kinds: gameKinds = exports.kinds, history, } = {}) => {
     const forget = (city) => game.extension(GreatPersonProgress_1.greatPersonProgress).forget(city);
     game.extension(GreatPersonKinds_1.greatPersonKinds).register(...gameKinds);
-    game.classes.register(...gameKinds, GreatPeopleBorn_1.default, GreatPersonProgress_1.default, JoinedGreatPeople_1.default, OutputHistory_1.default, ...exports.points);
+    game.classes.register(...gameKinds, GreatPeopleBorn_1.default, GreatPersonProgress_1.default, JoinedGreatPeople_1.default, OutputHistory_1.default, ...exports.points, ...exports.furtherPoints.filter(({ greatPerson }) => greatPerson !== null && gameKinds.includes(greatPerson)));
     game.rules.register(new ProcessYield_1.default(`${prefix}:city/process-yield/great-person-points`, new Criterion_1.default((cityYield, city) => !city.destroyed() && !(0, exports.bankedIn)(city, game.turn.value(), game)), new Effect_1.default((cityYield, city, cityYields) => {
         // Every rule's criteria are checked before any effect runs, so the set's own rule for this yield may have
         //  destroyed the city since, or another pass banked it already.

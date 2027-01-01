@@ -1,3 +1,4 @@
+import { GreatProphet, GreatSpy } from './FurtherKinds';
 import {
   GreatArtist,
   GreatEngineer,
@@ -11,7 +12,9 @@ import {
   GreatGeneralPoints,
   GreatMerchantPoints,
   GreatPersonPoints,
+  GreatProphetPoints,
   GreatScientistPoints,
+  GreatSpyPoints,
   kindOfPoints,
 } from './Yields';
 import GreatPersonKind, { GreatPersonTallies } from './Rules/GreatPersonKind';
@@ -56,7 +59,7 @@ export type GreatPersonProgressOf = {
   threshold: number;
 };
 
-/** The kinds of great person this package has, in the order of their names. */
+/** The kinds of great person a game has unless it says otherwise, in the order of their names: not `furtherKinds`. */
 export const kinds: (typeof GreatPerson)[] = [
   GreatArtist,
   GreatEngineer,
@@ -72,6 +75,15 @@ export const points: (typeof GreatPersonPoints)[] = [
   GreatGeneralPoints,
   GreatMerchantPoints,
   GreatScientistPoints,
+];
+
+/** The kinds that only a game that has a use for them has: it gives them among its `kinds`. */
+export const furtherKinds: (typeof GreatPerson)[] = [GreatProphet, GreatSpy];
+
+/** The points of each of `furtherKinds`, in the same order. */
+export const furtherPoints: (typeof GreatPersonPoints)[] = [
+  GreatProphetPoints,
+  GreatSpyPoints,
 ];
 
 /** The progress `player`'s points of `Kind` fill: the first `GreatPersonPool` answer, or the kind's own. */
@@ -351,7 +363,7 @@ export const joinedTo = (
 export interface GreatPeopleOptions {
   /** The rules' ids start `<prefix>:`. `core-great-person` without. */
   prefix?: string;
-  /** The kinds the game has: this package's five without. */
+  /** The kinds the game has: `kinds` without. `furtherKinds` are to be had too. */
   kinds?: (typeof GreatPerson)[];
   /** What each city's history records (its trade, for the Merchant): nothing without. */
   history?: HistoryOptions;
@@ -389,7 +401,11 @@ export const registerGreatPeople = (
     GreatPersonProgress,
     JoinedGreatPeople,
     OutputHistory,
-    ...points
+    ...points,
+    ...furtherPoints.filter(
+      ({ greatPerson }): boolean =>
+        greatPerson !== null && gameKinds.includes(greatPerson)
+    )
   );
 
   game.rules.register(
