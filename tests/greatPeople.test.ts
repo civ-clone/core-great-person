@@ -215,12 +215,12 @@ describe("Civilization IV's style", (): void => {
     ]);
     expect(
       [GreatProphet, GreatSpy, GreatProphetPoints, GreatSpyPoints].every(
-        (each) => game.classes.includes(each)
+        (each) => game.classes.has(each.name)
       )
     ).to.equal(true);
     expect(
       [GreatProphet, GreatSpy, GreatProphetPoints, GreatSpyPoints].some(
-        (each) => without.game.classes.includes(each)
+        (each) => without.game.classes.has(each.name)
       )
     ).to.equal(false);
   });
