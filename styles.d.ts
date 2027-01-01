@@ -76,7 +76,8 @@ export declare const civ4Kind: (
 /** Civilization IV's style: `civ4Threshold`, `civ4Pool` and `civ4Kind`. */
 export declare const civ4Style: (
   game: StyleGame,
-  options?: StyleOptions
+  options?: StyleOptions,
+  numbers?: Parameters<typeof civ4ThresholdAfter>[1]
 ) => (GreatPersonThreshold | GreatPersonPool | GreatPersonKind)[];
 /** Options for Civilization V's style. */
 export interface Civ5Options extends StyleOptions {
