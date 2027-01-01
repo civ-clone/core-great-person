@@ -145,6 +145,17 @@ describe("Civilization IV's style", (): void => {
     ]);
   });
 
+  it('should go on rising as the original’s does, when asked to', (): void => {
+    expect(
+      [0, 1, 9, 10, 19, 20, 30].map((born) =>
+        civ4ThresholdAfter(born, { every: 10 })
+      )
+    ).to.eql([100, 200, 1000, 1200, 3000, 3300, 6400]);
+    expect(civ4ThresholdAfter(20, { first: 30, step: 30, every: 10 })).to.equal(
+      990
+    );
+  });
+
   it('should fill one progress with every kind but the General, and give a great person at the threshold', async (): Promise<void> => {
     const born: [GreatPerson, string][] = [],
       { city, game, player, turn } = await setUp((game: Game): void => {
