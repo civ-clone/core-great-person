@@ -22,7 +22,13 @@ export declare class GreatGeneralPoints extends GreatPersonPoints {
 export declare class GreatMerchantPoints extends GreatPersonPoints {
   static readonly greatPerson: typeof GreatPerson;
 }
+export declare class GreatProphetPoints extends GreatPersonPoints {
+  static readonly greatPerson: typeof GreatPerson;
+}
 export declare class GreatScientistPoints extends GreatPersonPoints {
+  static readonly greatPerson: typeof GreatPerson;
+}
+export declare class GreatSpyPoints extends GreatPersonPoints {
   static readonly greatPerson: typeof GreatPerson;
 }
 /** The kind `PointsType` counts towards, or `null`. */

@@ -3,7 +3,8 @@
 Great people for [civ-clone](https://civ.one), for any set's glue to build on. Importing it registers nothing.
 
 - **The unit:** `GreatPerson`, a land unit, and its kinds `GreatScientist`, `GreatEngineer`, `GreatMerchant`,
-  `GreatArtist` and `GreatGeneral`. A great person is born, never built, and has no home city.
+  `GreatArtist` and `GreatGeneral`. A great person is born, never built, and has no home city. `GreatProphet` and
+  `GreatSpy` are only in a game that gives them among its `kinds` (`[...kinds, ...furtherKinds]`).
 - **Points:** a `Yield` for each kind (`GreatScientistPoints` and the rest). A set's glue says what earns them, with
   plain city `Yield` rules.
 - **Saved state,** as `state` extensions:

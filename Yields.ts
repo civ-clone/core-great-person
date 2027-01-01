@@ -3,7 +3,9 @@ import {
   GreatEngineer,
   GreatGeneral,
   GreatMerchant,
+  GreatProphet,
   GreatScientist,
+  GreatSpy,
 } from './Kinds';
 import GreatPerson from './GreatPerson';
 import Yield from '@civ-clone/core-yield/Yield';
@@ -35,8 +37,16 @@ export class GreatMerchantPoints extends GreatPersonPoints {
   static readonly greatPerson: typeof GreatPerson = GreatMerchant;
 }
 
+export class GreatProphetPoints extends GreatPersonPoints {
+  static readonly greatPerson: typeof GreatPerson = GreatProphet;
+}
+
 export class GreatScientistPoints extends GreatPersonPoints {
   static readonly greatPerson: typeof GreatPerson = GreatScientist;
+}
+
+export class GreatSpyPoints extends GreatPersonPoints {
+  static readonly greatPerson: typeof GreatPerson = GreatSpy;
 }
 
 /** The kind `PointsType` counts towards, or `null`. */
