@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.registerGreatPeople = exports.joinedTo = exports.addJoined = exports.historyOf = exports.recordOutput = exports.recordedIn = exports.bankGreatPersonPoints = exports.bankedIn = exports.checkForGreatPerson = exports.pointsIn = exports.kindFrom = exports.progressesOf = exports.thresholdOf = exports.poolOf = exports.furtherPoints = exports.furtherKinds = exports.points = exports.kinds = void 0;
+const FurtherKinds_1 = require("./FurtherKinds");
 const Kinds_1 = require("./Kinds");
 const Yields_1 = require("./Yields");
 const GreatPersonKind_1 = require("./Rules/GreatPersonKind");
@@ -38,7 +39,7 @@ exports.points = [
     Yields_1.GreatScientistPoints,
 ];
 /** The kinds that only a game that has a use for them has: it gives them among its `kinds`. */
-exports.furtherKinds = [Kinds_1.GreatProphet, Kinds_1.GreatSpy];
+exports.furtherKinds = [FurtherKinds_1.GreatProphet, FurtherKinds_1.GreatSpy];
 /** The points of each of `furtherKinds`, in the same order. */
 exports.furtherPoints = [
     Yields_1.GreatProphetPoints,

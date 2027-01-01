@@ -19,6 +19,7 @@ __exportStar(require("./GreatPerson"), exports);
 __exportStar(require("./GreatPersonKinds"), exports);
 __exportStar(require("./GreatPersonProgress"), exports);
 __exportStar(require("./JoinedGreatPeople"), exports);
+__exportStar(require("./FurtherKinds"), exports);
 __exportStar(require("./Kinds"), exports);
 __exportStar(require("./OutputHistory"), exports);
 __exportStar(require("./Rules"), exports);

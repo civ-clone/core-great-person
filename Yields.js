@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.kindOfPoints = exports.GreatSpyPoints = exports.GreatScientistPoints = exports.GreatProphetPoints = exports.GreatMerchantPoints = exports.GreatGeneralPoints = exports.GreatEngineerPoints = exports.GreatArtistPoints = exports.GreatPersonPoints = void 0;
+const FurtherKinds_1 = require("./FurtherKinds");
 const Kinds_1 = require("./Kinds");
 const Yield_1 = require("@civ-clone/core-yield/Yield");
 /**
@@ -33,7 +34,7 @@ GreatMerchantPoints.greatPerson = Kinds_1.GreatMerchant;
 class GreatProphetPoints extends GreatPersonPoints {
 }
 exports.GreatProphetPoints = GreatProphetPoints;
-GreatProphetPoints.greatPerson = Kinds_1.GreatProphet;
+GreatProphetPoints.greatPerson = FurtherKinds_1.GreatProphet;
 class GreatScientistPoints extends GreatPersonPoints {
 }
 exports.GreatScientistPoints = GreatScientistPoints;
@@ -41,7 +42,7 @@ GreatScientistPoints.greatPerson = Kinds_1.GreatScientist;
 class GreatSpyPoints extends GreatPersonPoints {
 }
 exports.GreatSpyPoints = GreatSpyPoints;
-GreatSpyPoints.greatPerson = Kinds_1.GreatSpy;
+GreatSpyPoints.greatPerson = FurtherKinds_1.GreatSpy;
 /** The kind `PointsType` counts towards, or `null`. */
 const kindOfPoints = (PointsType) => Object.prototype.isPrototypeOf.call(GreatPersonPoints, PointsType) ||
     PointsType === GreatPersonPoints

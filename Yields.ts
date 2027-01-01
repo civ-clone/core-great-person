@@ -1,11 +1,10 @@
+import { GreatProphet, GreatSpy } from './FurtherKinds';
 import {
   GreatArtist,
   GreatEngineer,
   GreatGeneral,
   GreatMerchant,
-  GreatProphet,
   GreatScientist,
-  GreatSpy,
 } from './Kinds';
 import GreatPerson from './GreatPerson';
 import Yield from '@civ-clone/core-yield/Yield';
